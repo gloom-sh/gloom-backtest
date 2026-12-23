@@ -1,0 +1,34 @@
+{
+  "id": "backtest",
+  "name": "Backtest",
+  "tagline": "Test a trading rule on daily history against buy-and-hold",
+  "description": "Six ready strategies or your own entry and exit rules on moving averages, RSI, MACD, Bollinger bands, breakouts and calendar days, with costs, every trade and the daily curve as CSV.",
+  "categories": [
+    "research"
+  ],
+  "targets": [
+    "cli",
+    "tui",
+    "desktop",
+    "web"
+  ],
+  "hosts": [],
+  "contributes": {
+    "panes": [
+      "backtest"
+    ],
+    "shortcuts": [
+      {
+        "code": "BT",
+        "name": "Backtest",
+        "description": "Test a long-only indicator rule on daily history against buy-and-hold."
+      },
+      {
+        "code": "BTST",
+        "name": "Backtest",
+        "description": "Test a long-only indicator rule on daily history against buy-and-hold."
+      }
+    ]
+  },
+  "minGloom": "0.21.7"
+}
