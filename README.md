@@ -2,6 +2,8 @@
 
 Tests a long-only trading rule on a listing's daily history and sets it beside buy-and-hold: return, volatility, Sharpe, drawdown, time in market, every trade and the growth curve.
 
+![BT AAPL: a golden cross tested over ten years against buy-and-hold](screenshot.webp)
+
 ## Install
 
 ```sh
