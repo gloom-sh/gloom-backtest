@@ -8,7 +8,7 @@ import { BACKTEST_FRESHNESS } from "./report";
 export const backtestPlugin: GloomPlugin = {
   id: "backtest",
   name: "Backtest",
-  version: "1.0.0",
+  version: "1.0.1",
   description: "Test a long-only indicator rule on daily history against buy-and-hold.",
   homepage: "https://github.com/gloom-sh/gloom-backtest",
   toggleable: true,
