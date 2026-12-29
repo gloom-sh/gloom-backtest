@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, type ReactNode } from "react";
 import { useCloudDisplayScope } from "gloomberb/cloud";
 import {
   Button, ChartTableHeader, CompositeChart, DataTableView, EmptyState, formatDay, PaneStatusBody, QueryBar, scalarPoint,
-  staticSeries, usePaneFooter, usePaneNoticeFooter, usePaneTabs, usePaneTicker, type ChartStripSpec,
+  signedColor, staticSeries, usePaneFooter, usePaneNoticeFooter, usePaneTabs, usePaneTicker, type ChartStripSpec,
   type DataTableColumn, type SelectControl,
 } from "gloomberb/components";
 import {
@@ -258,7 +258,7 @@ export function BacktestPane({ width, height, focused }: PaneProps) {
         const value = column.id === "strategy" ? row.strategy(result!) : row.benchmark?.(result!) ?? null;
         const text = formatStat(value);
         const signed = value?.kind === "signed" && value.value != null && value.value !== 0;
-        return { text, color: signed ? (value!.value! > 0 ? colors.positive : colors.negative) : undefined };
+        return { text, color: signed ? signedColor(value!.value, colors) : undefined };
       }}
     />
   );
@@ -332,7 +332,7 @@ export function BacktestPane({ width, height, focused }: PaneProps) {
                       : column.id === "returnPct" ? (Math.abs(trade.returnPct) < 0.05 ? "0.0%" : `${trade.returnPct > 0 ? "+" : ""}${trade.returnPct.toFixed(1)}%`)
                         : String(trade.sessions),
               ...(column.id === "entryDate" ? { value: trade.entryDate } : column.id === "exitDate" && !trade.open ? { value: trade.exitDate } : {}),
-              color: column.id === "returnPct" ? (Math.abs(trade.returnPct) < 0.05 ? undefined : trade.returnPct > 0 ? colors.positive : colors.negative)
+              color: column.id === "returnPct" ? (Math.abs(trade.returnPct) < 0.05 ? undefined : signedColor(trade.returnPct, colors))
                 : trade.open && column.id === "exitDate" ? colors.textMuted : undefined,
             })}
             emptyStateTitle="No trades in this window."
